@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thamizharasi · unified portfolio · AI</title>
+    <!-- fonts & Font Awesome & Devicon -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto+Mono:wght@400;500&family=Inter:wght@300;400;600&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css"
+    />
+    <style>
+      /* ---------- THEME VARIABLES ---------- */
+      :root {
+        --bg: #f5efe2;
+        --text: #1e1b16;
+        --accent: #8b6e4b;
+        --accent-light: #dacbb8;
+        --card-bg: #fcf7ef;
+        --border-color: #b7a07e;
+        --shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+        --chat-bg: #fcf7ef;
+        --chat-accent: #8b6e4b;
+        --chat-text: #1e1b16;
+        --tag-bg: #e8ddcf;
+        --tag-text: #3f2e1b;
+        --status-bg: #dacbb8;
+        --nav-bg: #dacbb8;
+        --font-mono: "Roboto Mono", monospace;
+        --skill-card-bg: #fcf7ef;
+        --skill-card-border: #b7a07e;
+        --skill-text: #1e1b16;
+        --footer-bg: #dacbb8;
+        --image-border: #8b6e4b;
+        --image-shadow: rgba(139, 110, 75, 0.3);
+      }
+
+      body.neon-mode {
+        --bg: #15131c;
+        --text: #e0def2;
+        --accent: #7d6bae;
+        --accent-light: #352f4a;
+        --card-bg: #221f2f;
+        --border-color: #5e5192;
+        --shadow: 0 0 30px #6a5aa8;
+        --chat-bg: #1c1927;
+        --chat-accent: #8f7cd1;
+        --chat-text: #cbc3ff;
+        --tag-bg: #2d2842;
+        --tag-text: #c5b8ff;
+        --status-bg: #352f4a;
+        --nav-bg: #352f4a;
+        --skill-card-bg: #221f2f;
+        --skill-card-border: #5e5192;
+        --skill-text: #e0def2;
+        --footer-bg: #352f4a;
+        --image-border: #8f7cd1;
+        --image-shadow: rgba(143, 124, 209, 0.5);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #0c0b13;
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 20px;
+        background-image: radial-gradient(
+          circle at 20% 40%,
+          #2a2340 1px,
+          transparent 2px
+        );
+        background-size: 60px 60px;
+        transition: background 0.3s;
+      }
+
+      /* theme switcher */
+      .theme-switcher {
+        position: fixed;
+        top: 25px;
+        right: 30px;
+        z-index: 5000;
+        width: 60px;
+        height: 60px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .theme-switcher i {
+        color: white;
+        font-size: 1.8rem;
+      }
+      .theme-switcher:hover {
+        transform: rotate(360deg) scale(1.1);
+      }
+
+      /* navigation (sticky, rounded) */
+      .page-nav {
+        position: sticky;
+        top: 20px;
+        z-index: 4000;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem 2.5rem;
+        background: var(--nav-bg);
+        backdrop-filter: blur(6px);
+        padding: 0.9rem 3rem;
+        border-radius: 60px;
+        border: 1px solid var(--accent);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        font-family: "Playfair Display", serif;
+        transition: background 0.3s, border 0.3s;
+        margin-bottom: 30px;
+      }
+      .nav-item {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        padding: 0.2rem 0;
+        border-bottom: 2px solid transparent;
+        transition: 0.2s;
+      }
+      .nav-item:hover {
+        border-bottom-color: var(--accent);
+      }
+      .nav-item.active {
+        border-bottom-color: var(--accent);
+      }
+
+      /* main container – single page */
+      .main-container {
+        max-width: 1400px;
+        width: 100%;
+        background: var(--bg);
+        border-radius: 32px;
+        padding: 40px;
+        margin-bottom: 40px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        transition: all 0.3s;
+      }
+
+      /* profile section with image on LEFT */
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      /* OVAL SHAPE IMAGE - more oval/portrait style */
+      .profile-image {
+        width: 180px;
+        height: 220px; /* Taller height for oval shape */
+        border-radius: 40% 40% 40% 40%; /* Creates oval shape */
+        object-fit: cover;
+        object-position: center 20%; /* Adjusts focus point slightly higher */
+        border: 4px solid var(--image-border);
+        box-shadow: 0 0 20px var(--image-shadow);
+        transition: all 0.3s ease;
+        background: var(--card-bg);
+        padding: 5px;
+        flex-shrink: 0; /* Prevents image from shrinking */
+      }
+
+      .profile-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 30px var(--image-border);
+      }
+
+      .profile-title {
+        flex: 1;
+      }
+
+      /* section styling */
+      .content-section {
+        margin-bottom: 60px;
+        scroll-margin-top: 100px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        border-bottom: 2px solid var(--accent);
+        display: inline-block;
+        padding-bottom: 5px;
+      }
+
+      /* grids */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+        margin-top: 20px;
+      }
+      .skill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 25px;
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      /* cards */
+      .blueprint-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 1.8rem 1.5rem;
+        box-shadow: 4px 4px 0 var(--accent);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: 0.2s;
+      }
+      .blueprint-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 8px 8px 0 var(--accent);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px dashed var(--accent);
+        padding-bottom: 0.75rem;
+      }
+      .card-header i {
+        font-size: 2rem;
+        color: var(--accent);
+      }
+      .card-header h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+      }
+      .status-label {
+        font-family: var(--font-mono);
+        background: var(--status-bg);
+        color: var(--text);
+        padding: 0.15rem 1rem;
+        border-radius: 30px;
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        border: 1px solid var(--accent);
+        display: inline-block;
+        margin-bottom: 1rem;
+        align-self: flex-start;
+      }
+      .tech-description {
+        margin: 1rem 0;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        flex: 1;
+      }
+      .clean-specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2rem;
+        margin: 1.5rem 0 1rem;
+        border-top: 1px dotted var(--accent);
+        padding-top: 1.2rem;
+      }
+      .spec-item {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        color: var(--accent);
+      }
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0 0;
+      }
+      .tech-tag {
+        background: var(--tag-bg);
+        color: var(--tag-text);
+        padding: 0.25rem 1rem;
+        border-radius: 30px;
+        font-size: 0.7rem;
+        font-family: var(--font-mono);
+        border: 1px solid var(--accent);
+      }
+      .skill-card {
+        background: var(--skill-card-bg);
+        border: 1px solid var(--skill-card-border);
+        border-radius: 16px;
+        padding: 1.5rem 0.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 4px 4px 0 var(--accent);
+        transition: 0.2s;
+      }
+      .skill-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        box-shadow: 8px 8px 0 var(--accent), 0 0 15px var(--accent);
+      }
+      .skill-card i,
+      .skill-card .devicon {
+        font-size: 48px;
+        color: var(--accent);
+      }
+      .skill-card span {
+        font-family: var(--font-mono);
+        font-weight: 500;
+        color: var(--skill-text);
+      }
+
+      /* contact & footer */
+      .contact-spec {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+        font-family: var(--font-mono);
+      }
+      .contact-spec a {
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px dotted var(--accent);
+      }
+      .contact-spec a:hover {
+        color: var(--accent);
+      }
+      .blueprint-card form {
+        margin-top: 1rem;
+      }
+      .blueprint-card input,
+      .blueprint-card textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        color: var(--text);
+        border-radius: 8px;
+      }
+      .blueprint-card button {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 10px;
+        width: 100%;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      /* footer */
+      .footer {
+        max-width: 1400px;
+        width: 100%;
+        background: var(--footer-bg);
+        border-radius: 60px;
+        padding: 1.5rem 3rem;
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--accent);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        transition: background 0.3s;
+      }
+      .footer-left {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .footer-right {
+        display: flex;
+        gap: 1.5rem;
+      }
+      .footer-right a {
+        color: var(--text);
+        font-size: 1.8rem;
+        transition: transform 0.2s;
+      }
+      .footer-right a:hover {
+        transform: scale(1.2);
+        color: var(--accent);
+      }
+
+      /* chatbot */
+      .chat-toggle {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 2000;
+        width: clamp(60px, 8vw, 75px);
+        height: clamp(60px, 8vw, 75px);
+        background: var(--chat-bg);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        border: 3px solid var(--chat-accent);
+        cursor: pointer;
+        transition: transform 0.2s, border-color 0.3s;
+      }
+      .chat-toggle i {
+        font-size: clamp(2rem, 5vw, 3rem);
+        color: var(--chat-accent);
+      }
+      .chat-toggle:hover {
+        transform: scale(1.1);
+      }
+      .chat-panel {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        width: 350px;
+        max-width: 85vw;
+        height: 450px;
+        max-height: 70vh;
+        background: var(--chat-bg);
+        border: 2px solid var(--chat-accent);
+        border-radius: 20px;
+        display: none;
+        flex-direction: column;
+        z-index: 2001;
+        overflow: hidden;
+      }
+      .chat-panel.open {
+        display: flex;
+      }
+      .chat-header {
+        background: var(--chat-accent);
+        color: #fff;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .chat-messages {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+        background: var(--chat-bg);
+      }
+      .message {
+        padding: 10px 14px;
+        border-radius: 18px;
+        max-width: 80%;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+      }
+      .bot-message {
+        background: var(--chat-accent);
+        color: #fff;
+        align-self: flex-start;
+      }
+      .user-message {
+        border: 1px solid var(--chat-accent);
+        color: var(--chat-text);
+        align-self: flex-end;
+      }
+      .chat-input-area {
+        display: flex;
+        padding: 15px;
+        gap: 10px;
+        border-top: 1px solid var(--chat-accent);
+      }
+      .chat-input-area input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 1px solid var(--chat-accent);
+        border-radius: 25px;
+        background: var(--chat-bg);
+        color: var(--chat-text);
+      }
+      .chat-input-area button {
+        background: var(--chat-accent);
+        color: #fff;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* name styling */
+      .name-title {
+        font-family: "Playfair Display", "Poppins", serif;
+        font-weight: 600;
+        color: #8b6e4b;
+        text-shadow: 0 2px 8px rgba(139, 110, 75, 0.4);
+        transition: all 0.3s ease;
+        letter-spacing: -0.02em;
+        display: inline-block;
+        position: relative;
+        font-size: 2.8rem;
+        margin-bottom: 0.2rem;
+      }
+      .name-title:hover {
+        color: #dacbb8;
+        text-shadow: 0 4px 12px rgba(139, 110, 75, 0.6);
+        transform: translateY(-1px);
+      }
+      body.neon-mode .name-title {
+        font-family: "Roboto Mono", "Courier New", monospace;
+        font-weight: 700;
+        color: #00f3ff;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff, 0 0 20px #00f3ff,
+          0 0 40px #0066ff, 0 0 80px #0066ff;
+        animation: electricPulse 1.5s ease-in-out infinite;
+        -webkit-text-stroke: 1px rgba(0, 243, 255, 0.3);
+      }
+      @keyframes electricPulse {
+        0% {
+          text-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff, 0 0 20px #00f3ff,
+            0 0 40px #0066ff, 0 0 80px #0066ff;
+        }
+        50% {
+          text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff, 0 0 40px #00f3ff,
+            0 0 80px #0066ff, 0 0 120px #0066ff, 0 0 160px #00a2ff;
+        }
+        100% {
+          text-shadow: 0 0 5px #00f3ff, 0 0 10px #00f3ff, 0 0 20px #00f3ff,
+            0 0 40px #0066ff, 0 0 80px #0066ff;
+        }
+      }
+      .name-title::after {
+        content: "";
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: currentColor;
+        transition: width 0.3s ease;
+      }
+      .name-title:hover::after {
+        width: 100%;
+      }
+
+      @media (max-width: 768px) {
+        .profile-header {
+          flex-direction: column;
+          text-align: center;
+          gap: 20px;
+        }
+        .profile-image {
+          width: 150px;
+          height: 180px; /* Maintains oval shape on mobile */
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .main-container {
+          padding: 20px;
+        }
+        .footer {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+        .footer-right {
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- THEME SWITCHER -->
+    <div class="theme-switcher" id="themeSwitcher">
+      <i class="fas fa-feather-pointed" id="switcherIcon"></i>
+    </div>
+
+    <!-- STICKY NAVIGATION -->
+    <div class="page-nav" id="pageNav">
+      <span class="nav-item active" data-target="#about">About</span>
+      <span class="nav-item" data-target="#skills">Skills</span>
+      <span class="nav-item" data-target="#projects">Projects</span>
+      <span class="nav-item" data-target="#certifications">Certifications</span>
+      <span class="nav-item" data-target="#contact">Contact</span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+      <!-- about section with image on LEFT -->
+      <section id="about" class="content-section">
+        <div class="profile-header">
+          <!-- Image on the left - OVAL SHAPE -->
+          <img
+            src="Thamizharasi.jpeg"
+            alt="Thamizharasi N"
+            class="profile-image"
+          />
+          <!-- Name and title on the right -->
+          <div class="profile-title">
+            <h1 class="name-title">Thamizharasi N</h1>
+            <p style="font-style: italic; font-size: 1.2rem">
+              Developer · ML · Systems
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-user-graduate"></i>
+              <h3>Profile</h3>
+            </div>
+            <span class="status-label">Computer Science · B.E.</span>
+            <div class="tech-description">
+              <p>
+                I am a final-year Computer Science and Engineering student at
+                Government College of Engineering, Salem, with a current CGPA of
+                8.54. My academic journey has been driven by a passion for
+                understanding how technology can solve real-world problems.
+              </p>
+              <p style="margin-top: 0.8rem">
+                I thrive at the intersection of web development and machine
+                learning. I believe in writing clean, maintainable code and
+                building applications that are both functional and elegant.
+              </p>
+            </div>
+            <div class="clean-specs">
+              <span class="spec-item">Expected 2026</span>
+              <span class="spec-item">CGPA 8.54</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- skills section -->
+      <section id="skills" class="content-section">
+        <h2 class="section-title">Tech Stack</h2>
+        <div class="skill-grid">
+          <div class="skill-card">
+            <i class="devicon-html5-plain colored"></i><span>HTML5</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-css3-plain colored"></i><span>CSS3</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-javascript-plain colored"></i
+            ><span>JavaScript</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-python-plain colored"></i><span>Python</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-java-plain colored"></i><span>Java</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-c-plain colored"></i><span>C</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-mysql-plain colored"></i><span>MySQL</span>
+          </div>
+          <div class="skill-card">
+            <i class="devicon-git-plain colored"></i><span>Git</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- projects section -->
+      <section id="projects" class="content-section">
+        <h2 class="section-title">Projects</h2>
+        <div class="cards-grid">
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-mobile-alt"></i>
+              <h3>Responsive Webpage</h3>
+            </div>
+            <span class="status-label">completed · deployed</span>
+            <div class="tech-description">
+              Designed and developed a fully responsive, mobile-friendly webpage
+              using HTML and CSS. Implements flexible grids, media queries, and
+              maintains visual consistency across all device sizes.
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span
+              ><span class="tech-tag">Responsive</span>
+            </div>
+          </div>
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-calculator"></i>
+              <h3>Calculator Web App</h3>
+            </div>
+            <span class="status-label">completed</span>
+            <div class="tech-description">
+              Interactive calculator built with vanilla JavaScript. Supports
+              addition, subtraction, multiplication, and division. Features
+              real-time DOM manipulation and event handling.
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span
+              ><span class="tech-tag">JavaScript</span
+              ><span class="tech-tag">DOM</span>
+            </div>
+          </div>
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-brain"></i>
+              <h3>BERT Sentiment Analysis</h3>
+            </div>
+            <span class="status-label">research · ML</span>
+            <div class="tech-description">
+              Fine-tuned a BERT model to classify COVID-19 related tweets into
+              positive, negative, and neutral sentiments. Performed extensive
+              data preprocessing and model evaluation.
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Python</span
+              ><span class="tech-tag">BERT</span
+              ><span class="tech-tag">NLP</span><span class="tech-tag">ML</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- certifications & extracurriculars -->
+      <section id="certifications" class="content-section">
+        <h2 class="section-title">Certifications & Activities</h2>
+        <div class="cards-grid">
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-laptop-code"></i>
+              <h3>C Programming</h3>
+            </div>
+            <span class="status-label">certification · 2024</span>
+            <div class="tech-description">
+              Completed a comprehensive basic-level course covering
+              fundamentals, control structures, functions, and problem-solving
+              techniques.
+            </div>
+          </div>
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-wifi"></i>
+              <h3>5G Networks Paper</h3>
+            </div>
+            <span class="status-label">national symposium</span>
+            <div class="tech-description">
+              Presented a research paper on 5G Networks at a National Level
+              Technical Symposium. Demonstrated research methodology and
+              analytical thinking.
+            </div>
+          </div>
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-hand-holding-heart"></i>
+              <h3>NSS Volunteer</h3>
+            </div>
+            <span class="status-label">community</span>
+            <div class="tech-description">
+              Actively participated in social service and community development
+              programs, contributing to various outreach initiatives.
+            </div>
+          </div>
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-feather-alt"></i>
+              <h3>Tamil Club Member</h3>
+            </div>
+            <span class="status-label">cultural</span>
+            <div class="tech-description">
+              Organized cultural and literary events, enhancing teamwork and
+              leadership skills while promoting language and arts.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- contact section -->
+      <section id="contact" class="content-section">
+        <h2 class="section-title">Contact</h2>
+        <div class="cards-grid">
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-address-card"></i>
+              <h3>Get in touch</h3>
+            </div>
+            <div class="contact-spec">
+              <i class="fas fa-map-pin"></i> Erode, Tamil Nadu
+            </div>
+            <div class="contact-spec">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:thamilnataraj77@gmail.com"
+                >thamilnataraj77@gmail.com</a
+              >
+            </div>
+            <div class="contact-spec">
+              <i class="fab fa-linkedin"></i>
+              <a
+                href="http://www.linkedin.com/in/thamizharasi-natarajan"
+                target="_blank"
+                >linkedin.com/in/thamizharasi-natarajan</a
+              >
+            </div>
+          </div>
+          <div class="blueprint-card">
+            <div class="card-header">
+              <i class="fas fa-paper-plane"></i>
+              <h3>Send a message</h3>
+            </div>
+            <form>
+              <input type="text" placeholder="Your name" />
+              <input type="email" placeholder="Email address" />
+              <textarea rows="3" placeholder="Your message"></textarea>
+              <button
+                type="button"
+                onclick="alert('Demo form – please use email or LinkedIn.')"
+              >
+                Send (demo)
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-left">Thamizharasi N</div>
+      <div class="footer-right">
+        <a
+          href="https://linkedin.com/in/thamizharasi-natarajan"
+          target="_blank"
+          aria-label="LinkedIn"
+          ><i class="fab fa-linkedin"></i
+        ></a>
+        <a href="https://github.com" target="_blank" aria-label="GitHub"
+          ><i class="fab fa-github"></i
+        ></a>
+        <a href="mailto:thamilnataraj77@gmail.com" aria-label="Email"
+          ><i class="fas fa-envelope"></i
+        ></a>
+      </div>
+    </footer>
+
+    <!-- CHATBOT -->
+    <div class="chat-toggle" id="chatToggle">
+      <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-header">
+        <span>GROQ AI ASSISTANT</span>
+        <div>
+          <i
+            class="fas fa-trash-alt"
+            onclick="window.clearChat()"
+            style="margin-right: 10px; cursor: pointer"
+          ></i
+          ><i class="fas fa-times" id="closeChat" style="cursor: pointer"></i>
+        </div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+          👋 Hi! I'm your AI assistant. Ask me about Thamizharasi's skills,
+          projects, or contact info!
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input id="chatInput" placeholder="Ask me anything..." type="text" />
+        <button id="sendChat">SEND</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // ========== THEME SWITCHER ==========
+        const body = document.body;
+        const switcher = document.getElementById("themeSwitcher");
+        const icon = document.getElementById("switcherIcon");
+        switcher.addEventListener("click", () => {
+          body.classList.toggle("neon-mode");
+          icon.className = body.classList.contains("neon-mode")
+            ? "fas fa-atom"
+            : "fas fa-feather-pointed";
+        });
+
+        // ========== SMOOTH SCROLL NAVIGATION ==========
+        const navItems = document.querySelectorAll(".nav-item");
+        const sections = document.querySelectorAll(".content-section");
+
+        function setActiveNav() {
+          let scrollPos = window.scrollY + 150;
+          sections.forEach((section) => {
+            const top = section.offsetTop;
+            const bottom = top + section.offsetHeight;
+            const id = section.getAttribute("id");
+            if (scrollPos >= top && scrollPos < bottom) {
+              navItems.forEach((item) => {
+                item.classList.remove("active");
+                if (item.dataset.target === `#${id}`)
+                  item.classList.add("active");
+              });
+            }
+          });
+        }
+
+        window.addEventListener("scroll", setActiveNav);
+        window.addEventListener("load", setActiveNav);
+
+        navItems.forEach((item) => {
+          item.addEventListener("click", (e) => {
+            e.preventDefault();
+            const targetId = item.dataset.target;
+            if (targetId) {
+              const targetEl = document.querySelector(targetId);
+              if (targetEl) {
+                targetEl.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          });
+        });
+
+        // ========== CHATBOT ==========
+        const GROQ_API_KEY =
+          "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";
+        const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+        const PROXIES = [
+          "",
+          "https://cors-anywhere.herokuapp.com/",
+          "https://api.allorigins.win/raw?url=",
+          "https://thingproxy.freeboard.io/fetch/",
+        ];
+
+        const SYSTEM_PROMPT = `You are an AI assistant for Thamizharasi's portfolio website. 
+Keep answers very concise (1-2 sentences). Info:
+- Profile: B.E. CSE student, CGPA 8.54, web dev & ML enthusiast
+- Tech Stack: HTML, CSS, JS, Python, Java, C, SQL, BERT, Git
+- Projects: Responsive Webpage (HTML/CSS), Calculator App (JS/DOM), BERT Sentiment Analysis (Python/NLP)
+- Certifications: C Programming course, 5G Networks paper presentation
+- Extracurricular: NSS volunteer, Tamil Club member
+- Contact: thamilnataraj77@gmail.com, LinkedIn in profile`;
+
+        const chatToggle = document.getElementById("chatToggle");
+        const chatPanel = document.getElementById("chatPanel");
+        const closeChat = document.getElementById("closeChat");
+        const messagesDiv = document.getElementById("chatMessages");
+        const chatInput = document.getElementById("chatInput");
+        const sendBtn = document.getElementById("sendChat");
+
+        let conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+
+        function loadChat() {
+          const saved = localStorage.getItem("groqChat");
+          if (saved) {
+            try {
+              const parsed = JSON.parse(saved);
+              if (parsed.html) messagesDiv.innerHTML = parsed.html;
+              if (parsed.history) conversationHistory = parsed.history;
+            } catch (e) {
+              console.warn("Failed to load chat history");
+            }
+          }
+        }
+
+        function saveChat() {
+          localStorage.setItem(
+            "groqChat",
+            JSON.stringify({
+              history: conversationHistory,
+              html: messagesDiv.innerHTML,
+            })
+          );
+        }
+
+        function addMessage(text, sender) {
+          const div = document.createElement("div");
+          div.className = `message ${sender}-message`;
+          div.textContent = text;
+          messagesDiv.appendChild(div);
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+          saveChat();
+        }
+
+        window.clearChat = function () {
+          if (confirm("Clear chat history?")) {
+            messagesDiv.innerHTML =
+              "<div class=\"message bot-message\">👋 Hi! I'm your AI assistant. Ask me about Thamizharasi's skills, projects, or contact info!</div>";
+            conversationHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+            saveChat();
+          }
+        };
+
+        async function tryFetchWithProxy(messages) {
+          for (const proxy of PROXIES) {
+            try {
+              const url = proxy ? proxy + GROQ_API_URL : GROQ_API_URL;
+              const res = await fetch(url, {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${GROQ_API_KEY}`,
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                  model: "mixtral-8x7b-32768",
+                  messages: messages,
+                  temperature: 0.7,
+                  max_tokens: 100,
+                }),
+              });
+
+              if (res.ok) {
+                const data = await res.json();
+                return { success: true, data };
+              }
+            } catch (e) {
+              console.log("Proxy failed:", proxy);
+              continue;
+            }
+          }
+          return { success: false };
+        }
+
+        function getLocalResponse(text) {
+          const lower = text.toLowerCase();
+          if (lower.includes("project")) {
+            return "Thamizharasi has built: Responsive Webpage (HTML/CSS), Calculator App (JS/DOM), and BERT Sentiment Analysis (Python/NLP).";
+          } else if (lower.includes("skill") || lower.includes("tech")) {
+            return "Her tech stack includes HTML, CSS, JavaScript, Python, Java, C, SQL, Git, and BERT for NLP.";
+          } else if (lower.includes("contact") || lower.includes("email")) {
+            return "You can reach her at thamilnataraj77@gmail.com or connect on LinkedIn: linkedin.com/in/thamizharasi-natarajan";
+          } else if (lower.includes("certif") || lower.includes("course")) {
+            return "She has completed a C Programming certification and presented a paper on 5G Networks at a national symposium.";
+          } else if (lower.includes("about") || lower.includes("profile")) {
+            return "Thamizharasi is a final-year B.E. CSE student at GCE Salem with CGPA 8.54, passionate about web development and machine learning.";
+          } else {
+            return "I can tell you about her projects, skills, certifications, or contact info. What would you like to know?";
+          }
+        }
+
+        chatToggle.addEventListener("click", () =>
+          chatPanel.classList.toggle("open")
+        );
+        closeChat.addEventListener("click", () =>
+          chatPanel.classList.remove("open")
+        );
+
+        sendBtn.addEventListener("click", async () => {
+          const text = chatInput.value.trim();
+          if (!text) return;
+
+          addMessage(text, "user");
+          chatInput.value = "";
+
+          const typing = document.createElement("div");
+          typing.className = "message bot-message";
+          typing.id = "typing";
+          typing.textContent = "...";
+          messagesDiv.appendChild(typing);
+          messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+          const messagesForApi = [
+            ...conversationHistory,
+            { role: "user", content: text },
+          ];
+          const result = await tryFetchWithProxy(messagesForApi);
+
+          document.getElementById("typing")?.remove();
+
+          if (result.success) {
+            const reply = result.data.choices[0].message.content;
+            addMessage(reply, "bot");
+            conversationHistory.push(
+              { role: "user", content: text },
+              { role: "assistant", content: reply }
+            );
+
+            if (conversationHistory.length > 11) {
+              conversationHistory = [
+                conversationHistory[0],
+                ...conversationHistory.slice(-10),
+              ];
+            }
+          } else {
+            const localReply = getLocalResponse(text);
+            addMessage(localReply, "bot");
+            conversationHistory.push(
+              { role: "user", content: text },
+              { role: "assistant", content: localReply }
+            );
+            if (conversationHistory.length > 11) {
+              conversationHistory = [
+                conversationHistory[0],
+                ...conversationHistory.slice(-10),
+              ];
+            }
+          }
+        });
+
+        chatInput.addEventListener("keypress", (e) => {
+          if (e.key === "Enter") sendBtn.click();
+        });
+
+        loadChat();
+      })();
+    </script>
+  </body>
+</html>
